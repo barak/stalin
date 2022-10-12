@@ -1,2 +1,4 @@
 0001-allow-compiler-selection.diff.patch
-0002-misc.diff.patch
+0002-make-single-file-avoid-scc-dependency-with-cat-s.patch
+0003-misc.diff.patch
+0004-stalin.architectures-add-debian-arm64.patch

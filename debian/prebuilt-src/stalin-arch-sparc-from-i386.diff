@@ -1,0 +1,11 @@
+--- stalin-arch-i386.c	2015-12-23 13:18:12.428387215 -0600
++++ stalin-arch-sparc.c	2015-12-23 13:18:12.472386374 -0600
+@@ -632679,7 +632679,7 @@
+  assert(offsetof(struct{char dummy; FILE *probe;}, probe)==4);
+  assert(offsetof(struct{char dummy; unsigned probe;}, probe)==4);
+  assert(offsetof(struct{char dummy; unsigned probe;}, probe)==4);
+- assert(offsetof(struct{char dummy; FILE probe;}, probe)==4);
++ assert(offsetof(struct{char dummy; FILE probe;}, probe)==8);
+  assert(offsetof(struct{char dummy; struct p12513 *probe;}, probe)==4);
+  assert(offsetof(struct{char dummy; struct p12458 *probe;}, probe)==4);
+  assert(offsetof(struct{char dummy; struct p9515 *probe;}, probe)==4);

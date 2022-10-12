@@ -1,3 +1,41 @@
+stalin (0.11-7) unstable; urgency=medium
+
+  * make-single-file: avoid scc dependency with "cat -s" Call "cat -s"
+    instead of replace-extra-blank-lines to avoid scc dependency.  Add
+    0002-make-single-file-avoid-scc-dependency-with-cat-s.patch to address
+    the issue.  Thanks to Christopher Cramer for reporting the problem and
+    proposing an alternate solution. (Closes: 336506)
+
+  * Don't specify -O0 on amd64 to avoid Debian bootstrap segfault.
+    Segfault seen with Debian gcc 5.3.1-3, 4.9.3-10, and 4.6.4-7.
+
+  * debian/rules: rely on /usr/share/dpkg/buildflags.mk for CFLAGS.
+
+  * debian/rules: remove unused version and build_cpu vars.
+
+  * Avoid duplication within Debian prebuilt sources.  After notcing that
+    the amd64 and ia64 prebuilt sources are identical, avoid the
+    duplication via symlinks or diffs.  The latter because the i386 and
+    sparc sources differed in only one line.
+
+  * Remove vestigial Debian prebuilt sparc and ia64 sources.
+
+  * Add Debian arm64 to stalin.architectures.  Add
+    0004-stalin.architectures-add-debian-arm64.patch to include the
+    information.
+
+  * Add Debian arm64 support.  Running a "make stalin-arch-arm64" after
+    adding the arm64 ./stalin-architecture output to
+    include/stalin.architectures revealed that the arm64 source is
+    identical to amd64's.
+
+  * Change the Debian package priority from extra to optional.  Optional
+    is now preferred.
+
+  * Change the debhelper compatibility level to 13.
+
+ -- Rob Browning <rlb@defaultvalue.org>  Wed, 12 Oct 2022 15:58:40 -0500
+
 stalin (0.11-6) unstable; urgency=medium
 
   [ Rob Browning ]

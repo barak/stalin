@@ -1,15 +1,14 @@
-From 8b68ebdbb609b8f16e3fe032493fa9d65a5172e7 Mon Sep 17 00:00:00 2001
+From 46ea925ea1044851f6b7560feeb2ef5f49ff2af4 Mon Sep 17 00:00:00 2001
 From: Rob Browning <rlb@defaultvalue.org>
 Date: Sat, 27 Jun 2015 11:00:55 -0500
 Subject: misc.diff
 
 ---
- build                            |  25 +++++---
- include/stalin-architecture-name |  12 ++++
- include/stalin.architectures     | 128 ++++++++++++++++++++++++++++++++++++++-
- make-single-file                 |   2 +-
- makefile                         |  63 +++++--------------
- 5 files changed, 170 insertions(+), 60 deletions(-)
+ build                            |  25 +++---
+ include/stalin-architecture-name |  12 +++
+ include/stalin.architectures     | 128 ++++++++++++++++++++++++++++++-
+ makefile                         |  63 ++++-----------
+ 4 files changed, 169 insertions(+), 59 deletions(-)
 
 diff --git a/build b/build
 index a678cd9..576ce69 100755
@@ -240,17 +239,6 @@ index 64e6f98..5d5d6b3 100644
 +  4					;*squished-size*
 +  #f)					;*include-malloc-for-alloca?*
 + )
-diff --git a/make-single-file b/make-single-file
-index ac650a7..edc757b 100755
---- a/make-single-file
-+++ b/make-single-file
-@@ -27,5 +27,5 @@ cat lenin.sc\
-     source/stalin5e.sc\
-     source/stalin.sc\
-     |sed -f trotsky.sed|cat - last-line.sc\
--    |remove-extra-blank-lines >stalin.sc
-+    |./remove-extra-blank-lines >stalin.sc
- rm -f last-line.sc trotsky.sed remove-extra-blank-lines
 diff --git a/makefile b/makefile
 index 4563307..44c7d6b 100644
 --- a/makefile

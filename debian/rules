@@ -2,9 +2,10 @@
 
 SHELL := /bin/bash
 
-version := $(shell dpkg-parsechangelog | grep Version:)
-version := $(shell echo $(version) | perl -pe 's/^Version:\s+//o')
-build_cpu := $(shell dpkg-architecture -qDEB_BUILD_ARCH_CPU)
+include /usr/share/dpkg/architecture.mk
+include /usr/share/dpkg/buildflags.mk
+
+export ARCH_OPTS := $(CFLAGS)
 
 
 %:
@@ -13,18 +14,28 @@ build_cpu := $(shell dpkg-architecture -qDEB_BUILD_ARCH_CPU)
 override_dh_testdir:
 	dh_testdir stalin.sc
 
-override_dh_auto_build:
-	ln -sf debian/prebuilt-src/stalin-arch-amd64.c .
-	ln -sf debian/prebuilt-src/stalin-arch-i386.c .
-	ln -sf debian/prebuilt-src/stalin-arch-ia64.c .
-	ln -sf debian/prebuilt-src/stalin-arch-sparc.c .
+# Symlink the prebuilt file for the current architecture.  It may be
+# that if the ./stalin-architecture output matches for two
+# architectures, then the .c files will be the same, but all of the
+# following matches were determined by creating the relevant
+# stalin-arch-ARCH.c file (via "make stalin-arch-ARCH.c" after adding
+# the entry to include/stalin.architectures) and then diffing it
+# against existing prebuilt files.
+stalin-arch-amd64.c:
+	ln -sf debian/prebuilt-src/stalin-arch-amd64.c $@
+stalin-arch-arm64.c:
+	ln -sf debian/prebuilt-src/stalin-arch-amd64.c $@
+stalin-arch-ia64.c:
+	ln -sf debian/prebuilt-src/stalin-arch-amd64.c $@
+stalin-arch-i386.c:
+	ln -sf debian/prebuilt-src/stalin-arch-i386.c $@
+stalin-arch-sparc.c:
+	cp -a debian/prebuilt-src/stalin-arch-sparc.c $@.tmp
+	patch $@.tmp debian/prebuilt-src/stalin-arch-sparc-from-i386.diff
+	mv $@.tmp $@
 
-        ifeq ($(build_cpu),amd64)
-	  CC_OPTIMIZATION="-g -O0" ./build
-        else
-	  CC_OPTIMIZATION="-g -O2" ./build
-        endif
-
+override_dh_auto_build: stalin-arch-$(DEB_HOST_ARCH).c
+	./build
 	./build-gl-fpi
 
         # Tests
@@ -56,7 +67,7 @@ override_dh_auto_install:
 
 override_dh_clean:
 	dh_clean
-	rm -rf debian/tmp-test stalin-arch-{amd64,i386,ia64,sparc}.c
+	rm -rf debian/tmp-test stalin-arch-$(DEB_HOST_ARCH).c
 
 # Local variables:
 # mode: makefile
