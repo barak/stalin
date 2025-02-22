@@ -1,0 +1,10 @@
+#!/bin/bash
+
+set -uexo pipefail
+
+mkdir "$AUTOPKGTEST_TMP/test"
+cp -a * "$AUTOPKGTEST_TMP/test/"
+cd "$AUTOPKGTEST_TMP/test"
+ln -s /usr/bin/stalin .
+cd benchmarks
+./compile-and-run-stalin-old-benchmarks

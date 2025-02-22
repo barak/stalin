@@ -1,0 +1,3 @@
+Tests: install
+Depends: @
+Restrictions: allow-stderr

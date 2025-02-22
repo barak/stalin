@@ -2,3 +2,5 @@
 0002-make-single-file-avoid-scc-dependency-with-cat-s.patch
 0003-misc.diff.patch
 0004-stalin.architectures-add-debian-arm64.patch
+0005-Change-benchmarks-bin-sh-to-bin-bash-given-bashisms.patch
+0006-Fix-stalin-benchmarks-for-amd64-and-arm64.patch

@@ -5,8 +5,7 @@ SHELL := /bin/bash
 include /usr/share/dpkg/architecture.mk
 include /usr/share/dpkg/buildflags.mk
 
-export ARCH_OPTS := $(CFLAGS)
-
+export ARCH_OPTS := $(CPPFLAGS) $(CFLAGS) $(LDFLAGS)
 
 %:
 	dh $@
@@ -38,7 +37,7 @@ override_dh_auto_build: stalin-arch-$(DEB_HOST_ARCH).c
 	./build
 	./build-gl-fpi
 
-        # Tests
+override_dh_auto_test:
 	rm -rf debian/tmp-test
 	mkdir debian/tmp-test
 	echo '(display "hello") (newline)' > debian/tmp-test/hello.scm
@@ -46,29 +45,8 @@ override_dh_auto_build: stalin-arch-$(DEB_HOST_ARCH).c
 	test -x debian/tmp-test/hello
 	test $$(debian/tmp-test/hello) = "hello"
 
-        # These don't work on all debian platforms yet.
-        #cd benchmarks && ./compile-and-run-stalin-old-benchmarks
-
-override_dh_auto_install:
-	rm -rf debian/stalin
-	install -d debian/stalin
-
-        # Binaries
-	install -d debian/stalin/usr/bin
-	cp debian/stalin-script debian/stalin/usr/bin/stalin
-
-        # libs (some of these should be in share, but stalin doesn't make the
-        # distinction ATM)
-	install -d debian/stalin/usr/lib/stalin
-	cp -r include/* debian/stalin/usr/lib/stalin
-	install -s include/stalin debian/stalin/usr/lib/stalin/
-
-	dh_auto_install
+	cd benchmarks && ./make-clean ./compile-and-run-stalin-old-benchmarks
 
 override_dh_clean:
 	dh_clean
 	rm -rf debian/tmp-test stalin-arch-$(DEB_HOST_ARCH).c
-
-# Local variables:
-# mode: makefile
-# End:

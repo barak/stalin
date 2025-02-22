@@ -1,3 +1,37 @@
+stalin (0.11-8) unstable; urgency=medium
+
+  * debian/control: drop vestigial libgl1-mesa-dev freeglut3-dev.
+
+  * debian/control: remove leading indefinite article from description.
+
+  * debian/rules: move tests to override_dh_auto_test.
+
+  * debian/rules: compile with dpkg-buildflags CPPFLAGS LDFLAGS too.
+
+  * Install debian package files via dh_install instead of make recipe.
+
+  * debian/control: update homepage.
+
+  * Change benchmarks /bin/sh to /bin/bash given bashisms.  Add
+    0005-Change-benchmarks-bin-sh-to-bin-bash-given-bashisms.patch to
+    address the problem.
+
+  * Fix stalin benchmarks for amd64 and arm64.  Add
+    0006-Fix-stalin-benchmarks-for-amd64-and-arm64.patch to fix the
+    problem.
+
+  * Build and run benchmarks using installled compiler via autopkgtest.
+
+  * debian/rules: build and run benchmarks.
+
+  * debian/control: set Rules-Requires-Root to no.
+
+  * debian/stalin.docs: remove benchmarks.  Since we're building/running
+    them now, there are a lot of built files in there.  Rather than trying
+    to clean them up, just stop installing the benchmarks as docs.
+
+ -- Rob Browning <rlb@defaultvalue.org>  Fri, 21 Feb 2025 18:01:38 -0600
+
 stalin (0.11-7) unstable; urgency=medium
 
   * make-single-file: avoid scc dependency with "cat -s" Call "cat -s"

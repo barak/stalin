@@ -1,0 +1,4 @@
+#!/usr/bin/dh-exec
+
+debian/stalin-script => usr/bin/stalin
+include/* usr/lib/stalin/

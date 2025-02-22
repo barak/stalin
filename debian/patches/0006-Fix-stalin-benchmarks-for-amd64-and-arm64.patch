@@ -1,0 +1,69 @@
+From fea1489e3df03cbeb1c47a143abddf0684e52551 Mon Sep 17 00:00:00 2001
+From: Rob Browning <rlb@defaultvalue.org>
+Date: Fri, 21 Feb 2025 17:11:31 -0600
+Subject: Fix stalin benchmarks for amd64 and arm64
+
+Add aarch64 to compile-and-run-stalin-benchmark's known architectures
+and add set -ex to the scripts involved in
+compile-and-run-stalin-old-benchmarks.
+---
+ benchmarks/compile-and-run-stalin-benchmark      | 16 +++++++---------
+ benchmarks/compile-and-run-stalin-old-benchmarks |  3 +++
+ benchmarks/make-clean                            |  3 +++
+ 3 files changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/benchmarks/compile-and-run-stalin-benchmark b/benchmarks/compile-and-run-stalin-benchmark
+index 6372e22..b24e7aa 100755
+--- a/benchmarks/compile-and-run-stalin-benchmark
++++ b/benchmarks/compile-and-run-stalin-benchmark
+@@ -1,19 +1,17 @@
+ #!/bin/bash
++
++set -xe
++
+ unset noclobber
+ ulimit -s unlimited
+ ulimit -c 0
++
++s="-d0 -d1 -d5 -d6 -Ob -Om -On -Or -Ot -k"
++
+ case `uname -m` in
+-  i[3456]86)
+-    s="-d0 -d1 -d5 -d6 -Ob -Om -On -Or -Ot -k -architecture IA32"
+-    c="-copt -O3 -copt -fomit-frame-pointer -copt -Wall -copt -freg-struct-return";;
+-  sun4*)
+-    s="-d0 -d1 -d5 -d6 -Ob -Om -On -Or -Ot -k -architecture SPARC"
+-    c="-copt -O3 -copt -fomit-frame-pointer -copt -Wall -copt -freg-struct-return";;
+-  IP*)
+-    s="-d0 -d1 -d5 -d6 -Ob -Om -On -Or -Ot -k -architecture MIPS"
++  i[3456]86|x86_64|sun4*|IP*|aarch64)
+     c="-copt -O3 -copt -fomit-frame-pointer -copt -Wall -copt -freg-struct-return";;
+   alpha)
+-    s="-d0 -d1 -d5 -d6 -Ob -Om -On -Or -Ot -k -architecture Alpha"
+     c="-copt -O3 -copt -fomit-frame-pointer -copt -Wall -copt -ieee";;
+   *)
+     echo "Cannot (yet) run Stalin on this architecture"
+diff --git a/benchmarks/compile-and-run-stalin-old-benchmarks b/benchmarks/compile-and-run-stalin-old-benchmarks
+index 82b92aa..cc8d0b4 100755
+--- a/benchmarks/compile-and-run-stalin-old-benchmarks
++++ b/benchmarks/compile-and-run-stalin-old-benchmarks
+@@ -1,4 +1,7 @@
+ #!/bin/bash
++
++set -xe
++
+ ./compile-and-run-stalin-benchmark boyer
+ ./compile-and-run-stalin-benchmark browse
+ ./compile-and-run-stalin-benchmark cpstak
+diff --git a/benchmarks/make-clean b/benchmarks/make-clean
+index cbd1d41..41390e2 100755
+--- a/benchmarks/make-clean
++++ b/benchmarks/make-clean
+@@ -1,4 +1,7 @@
+ #!/bin/bash
++
++set -xe
++
+ rm -f core
+ rm -f *~
+ rm -f *-{stalin,s2c,gambit,bigloo,chez,chicken}{,_.c,.c,.db,.sc,.scm,.ss,.o}
