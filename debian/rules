@@ -2,6 +2,8 @@
 
 SHELL := /bin/bash
 
+DEB_BUILD_MAINT_OPTIONS += hardening=+all
+
 include /usr/share/dpkg/architecture.mk
 include /usr/share/dpkg/buildflags.mk
 
@@ -38,6 +40,7 @@ override_dh_auto_build: stalin-arch-$(DEB_HOST_ARCH).c
 	./build-gl-fpi
 
 override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 	rm -rf debian/tmp-test
 	mkdir debian/tmp-test
 	echo '(display "hello") (newline)' > debian/tmp-test/hello.scm
@@ -46,6 +49,7 @@ override_dh_auto_test:
 	test $$(debian/tmp-test/hello) = "hello"
 
 	cd benchmarks && ./make-clean ./compile-and-run-stalin-old-benchmarks
+endif
 
 override_dh_clean:
 	dh_clean

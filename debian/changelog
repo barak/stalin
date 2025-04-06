@@ -1,3 +1,19 @@
+stalin (0.11-9) unstable; urgency=medium
+
+  * debian/control: change Standards-Version to 4.7.2.
+
+  * debian/copyright: remove GPL-2 fragment with obsolete address.
+
+  * Add hardening=+all to DEB_BUILD_MAINT_OPTIONS.
+
+  * debian/rules: respect DEB_BUILD_OPTIONS=nocheck.
+
+  * Change debian/watch version from 3 to 4.
+
+  * Add debian-watch-uses-insecure-url override for upstream ftp source.
+
+ -- Rob Browning <rlb@defaultvalue.org>  Sun, 06 Apr 2025 11:46:51 -0500
+
 stalin (0.11-8) unstable; urgency=medium
 
   * debian/control: drop vestigial libgl1-mesa-dev freeglut3-dev.

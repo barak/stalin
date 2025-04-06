@@ -9,7 +9,7 @@ Build-Depends:
   libglut-dev,
   libx11-dev
 Maintainer: Rob Browning <rlb@defaultvalue.org>
-Standards-Version: 3.8.4
+Standards-Version: 4.7.2
 Homepage: http://www.ece.purdue.edu/~qobi/software
 Rules-Requires-Root: no
 
