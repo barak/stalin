@@ -1,3 +1,9 @@
+stalin (0.11-10) unstable; urgency=medium
+
+  * debian/control: add missing gcc and libc-dev debpendencies.
+
+ -- Rob Browning <rlb@defaultvalue.org>  Sun, 06 Apr 2025 19:24:09 -0500
+
 stalin (0.11-9) unstable; urgency=medium
 
   * debian/control: change Standards-Version to 4.7.2.

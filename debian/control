@@ -15,7 +15,13 @@ Rules-Requires-Root: no
 
 Package: stalin
 Architecture: i386 amd64 arm64 ia64 sparc kfreebsd-i386 kfreebsd-amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, libgc-dev, dpkg-dev
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+ dpkg-dev,
+ gcc,
+ libc-dev,
+ libgc-dev
 Description: Extremely aggressive Scheme compiler
  stalin is an aggressive self-hosting Scheme compiler, designed to
  generate resource efficient stand-alone executables with very high
