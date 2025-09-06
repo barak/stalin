@@ -7,6 +7,12 @@ DEB_BUILD_MAINT_OPTIONS += hardening=+all
 include /usr/share/dpkg/architecture.mk
 include /usr/share/dpkg/buildflags.mk
 
+# Code is currently not compatible with C23, which GCC 15 made the
+# default, because it intends for function prototypes like "void
+# (*foo)()" to mean "any args" rather than "void (*foo)(void)".
+# https://gcc.sourceware.org/gcc-15/porting_to.html#c23
+export CC := gcc --std=gnu17
+
 export ARCH_OPTS := $(CPPFLAGS) $(CFLAGS) $(LDFLAGS)
 
 %:

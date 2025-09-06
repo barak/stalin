@@ -1,6 +1,17 @@
+stalin (0.11-11) unstable; urgency=medium
+
+  * debian/rules: set CC to "gcc -std=gnu17" for GCC 15 compatibility.
+    GCC 15's default is now -std=gnu23, and the current source assumes
+    that function prototypes with empty argument lists allow any
+    arguments, but C23 says that they specify that the function accepts
+    none. cf. https://gcc.sourceware.org/gcc-15/porting_to.html#c23
+    Thanks to Matthias Klose for reporting the issue. (Closes: 1097936)
+
+ -- Rob Browning <rlb@defaultvalue.org>  Sat, 06 Sep 2025 14:34:18 -0500
+
 stalin (0.11-10) unstable; urgency=medium
 
-  * debian/control: add missing gcc and libc-dev debpendencies.
+  * debian/control: add missing gcc and libc-dev dependencies.
 
  -- Rob Browning <rlb@defaultvalue.org>  Sun, 06 Apr 2025 19:24:09 -0500
 
